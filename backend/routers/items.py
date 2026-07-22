@@ -96,8 +96,8 @@ def get_set(set_id: str, token: Optional[str] = Depends(oauth2_scheme)):
     if token and token != "null":
         jwt_decoded = decode_token(token)
         viewer = jwt_decoded.get('sub')
-
-    result, _ = query_card(card_set_id = set_id, limit = 500, offset = 0, viewer = viewer)
+    request = SearchRequest(card_set_id=set_id, limit=500, offset = 0)
+    result, _ = query_card(request=request, viewer = viewer)
     return {"cards": result}
 
 
