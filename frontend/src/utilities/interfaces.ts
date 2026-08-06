@@ -7,7 +7,8 @@ export interface SearchPayload{
     release_date_from?: string | null
     release_date_to?: string | null
     limit: number,
-    offset: number
+    offset: number,
+    sort_order: "ASC"  | "DESC" 
 }
 
 export interface Card{

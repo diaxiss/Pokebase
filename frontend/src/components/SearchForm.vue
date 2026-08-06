@@ -45,7 +45,7 @@ const handleSubmit = async() => {
         <input placeholder = "Name..." id="card_name" v-model="store.payload.name">
 
         <div class="illustrator-rarity-set">
-            <div>
+            <div class="labeled-input">
                 <label for="illustrator">Illustrator: </label>
                 <select id="illustrator" v-model="store.payload.illustrator">
                     <option @select="store.payload.illustrator = ''"> </option>
@@ -53,7 +53,7 @@ const handleSubmit = async() => {
                 </select>
             </div>
 
-            <div>
+            <div class="labeled-input">
                 <label for="rarity">Rarity: </label>
                 <select id="rarity" v-model="store.payload.rarity">
                     <option @select="store.payload.rarity = ''"> </option>
@@ -61,7 +61,7 @@ const handleSubmit = async() => {
                 </select>
             </div>
 
-            <div>
+            <div class="labeled-input">
                 <label for="set">Set: </label>
                 <select id="set" v-model="store.payload.card_set">
                     <option @select="store.payload.card_set = ''"> </option>
@@ -82,6 +82,12 @@ const handleSubmit = async() => {
             <span> - </span>
             <input placeholder = "Release date..." aria-labelledby="release_date" id="release_date_to" type="date" v-model="store.payload.release_date_to" :min="(store.payload.release_date_from as string)">
         </div>
+
+        <label for="sort">Sort:</label>
+        <select id="sort" v-model="store.payload.sort_order">
+            <option value="DESC">Date DESC</option>
+            <option value="ASC">Date ASC</option>
+        </select>
 
 
         <LimitSelect @change="changeLimit"/>

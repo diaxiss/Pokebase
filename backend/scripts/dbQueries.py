@@ -174,7 +174,7 @@ def query_card(
     conditions, values = parseConditions(request)
     if conditions:
         query += ' AND ' + ' AND '.join(conditions)
-    query += ' ORDER BY card_sets.release_date DESC' 
+    query += f' ORDER BY card_sets.release_date {request.sort_order.value}' 
     query += ' LIMIT ? OFFSET ?'
 
     values.extend([request.limit, request.offset])
@@ -190,12 +190,12 @@ def query_card(
     return formatQueryResult(result, ['card_id', 'name', 'illustrator', 'rarity', 'card_set', 'card_set_id', 'release_date', 'in_wishlist', 'count']), numOfPages
 
 
-def get_all_cards(limit: int = 10, offset: int = 0, viewer: str = None) -> tuple[list, int]:
+def get_all_cards(sort_order, limit: int = 10, offset: int = 0, viewer: str = None) -> tuple[list, int]:
 
     con = sqlite3.connect('./data/cards.db')
     cur = con.cursor()
 
-    query = '''
+    query = f'''
     SELECT
         card.id,
         card.name,
@@ -223,7 +223,7 @@ def get_all_cards(limit: int = 10, offset: int = 0, viewer: str = None) -> tuple
         ON col.google_id = ?
         AND col.card_id = card.id
     WHERE tcgpocket = 0
-    ORDER BY release_date DESC, card.id ASC
+    ORDER BY release_date {sort_order.value}, card.id ASC
     LIMIT ?
     OFFSET ?
     '''

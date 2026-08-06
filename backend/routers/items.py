@@ -1,3 +1,4 @@
+from enum import Enum
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 from fastapi.security import OAuth2PasswordBearer
@@ -18,6 +19,10 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth-google", auto_error=False)
 # Models
 #-----------------------------------
 
+class SortOrder(Enum):
+    ASC = "ASC"
+    DESC = "DESC"
+
 class SearchRequest(BaseModel):
     name: str | None = None
     illustrator: str | None = None
@@ -29,10 +34,12 @@ class SearchRequest(BaseModel):
     release_date_to: str | None = None
     limit: int = 10
     offset: int = 0
+    sort_order: SortOrder = SortOrder.DESC
     
 class CardsRequest(BaseModel):
     limit: int
     offset: int
+    sort_order: SortOrder | None = SortOrder.DESC
 
 
 #----------------------------------
@@ -60,21 +67,22 @@ def get_illustrators():
     return {'illustrators': result}
 
 @router.get('/card')
-def get_cards(token: Optional[str] = Depends(oauth2_scheme)):
+def get_cards(sort_order: SortOrder | None, token: str | None = Depends(oauth2_scheme)):
+
     if token and token != "null":
         jwt_decoded = decode_token(token)
-        result, numOfCards = get_all_cards(limit= -1, viewer=jwt_decoded.get('sub'))
+        result, numOfCards = get_all_cards(limit = -1, viewer=jwt_decoded.get('sub'), sort_order=sort_order.value or SortOrder.DESC)
     else:
-        result, numOfCards = get_all_cards(limit = -1)
+        result, numOfCards = get_all_cards(limit = -1, sort_order=sort_order.value or SortOrder.DESC)
     return {'numOfCards': numOfCards, 'cards': result}
 
 @router.post('/card')
 def get_all_items_limit(request: CardsRequest, token: Optional[str] = Depends(oauth2_scheme)):
     if token and token != "null":
         jwt_decoded = decode_token(token)
-        result, numOfCards = get_all_cards(request.limit, request.offset, viewer=jwt_decoded.get('sub'))
+        result, numOfCards = get_all_cards(sort_order = request.sort_order, limit = request.limit, offset = request.offset, viewer=jwt_decoded.get('sub'))
     else:
-        result, numOfCards = get_all_cards(request.limit, request.offset)
+        result, numOfCards = get_all_cards(sort_order = request.sort_order, limit = request.limit, offset = request.offset)
     
     return {"cards": result, 'numOfCards': numOfCards}
 
@@ -107,6 +115,8 @@ def get_set(set_id: str, token: Optional[str] = Depends(oauth2_scheme)):
 
 @router.post('/search')
 def search(request: SearchRequest, token: Optional[str] = Depends(oauth2_scheme)):
+
+    print(request)
 
     viewer = None
 

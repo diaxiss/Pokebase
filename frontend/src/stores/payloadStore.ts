@@ -14,6 +14,7 @@ export const usePayloadStore = defineStore('payload', () => {
         release_date_to: null,
         limit: 10,
         offset: 0,
+        sort_order: 'DESC',
     })
 
     function clearPayload() {
@@ -26,6 +27,7 @@ export const usePayloadStore = defineStore('payload', () => {
         payload.release_date_from = null
         payload.release_date_to = null
         payload.offset = 0
+        payload.sort_order = "DESC"
 
     }
 
