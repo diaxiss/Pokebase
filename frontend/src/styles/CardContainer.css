@@ -29,7 +29,7 @@
 .image-overlay-text{
     position: absolute;
     text-align: center;
-    background-color: #000000CC;
+    background-color: #000000AA;
     bottom: 10%;
     width: 100%;
     z-index: 4;
@@ -37,6 +37,11 @@
 
 .image-overlay-text > p{
     padding: 10px;
+}
+
+.card-info > p {
+    margin: 0;
+    cursor: pointer;
 }
 
 .extra-options{

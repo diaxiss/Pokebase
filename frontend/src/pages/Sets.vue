@@ -1,7 +1,5 @@
 <script setup lang="ts">
 
-import '../styles/Sets.css'
-
 import { onMounted, ref, type Ref } from 'vue';
 
 import PageHeader from '../components/PageHeader.vue';
@@ -20,9 +18,9 @@ const sets: Ref<SetCard[]> = ref<SetCard[]>([])
 onMounted(async() => {
     sets.value = await fetchAllSets()
 })
-
-
 </script>
+
+<style lang="css" scoped src="../styles/Sets.css"/>
 
 <template>
     <PageHeader />

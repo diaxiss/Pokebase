@@ -1,11 +1,24 @@
 :root {
+
+  /* --background: #202020;
+  --header: #101010;
+  --input-background: #303030;
+  --button-color: #101010;
+  --highlight-color: #646cff;
+  --text-color: white; */
+  --background: #101018;
+  --header: #181824;
+  --input-background: #30303E;
+  --input-text: #DFDFFF;
+  --button-color: #08080E;
+  --highlight-color: #6767CC;
+  --text-color: white; 
+
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
   font-size: 12px;
-
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #202020;
+  color: var(--text-color);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -25,6 +38,7 @@ a:hover {
 body {
   margin: 0;
   display: flex;
+  background-color: var(--background);
   min-width: 320px;
   min-height: 100vh;
 }
@@ -34,35 +48,34 @@ h1 {
   line-height: 1.1;
 }
 
-input{
-  background-color: #303030;
-  color: white;
-  border: 0;
-  border-radius: 0.5rem;;
+input, select{
+  background-color: var(--input-background);
+  color: var(--input-text);
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  transition: border-color 0.25s;
 }
 
-select{
-  background-color: #303030;
-  color: white;
-  border: 0;
-  border-radius: 0.5rem;
+select:hover{
+  cursor: pointer;
 }
 
 button {
-  color: white;
+  color: var(--input-text);
   border-radius: 8px;
   border: 1px solid transparent;
   padding: 0.6em 1.2em;
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #101010;
+  background-color: var(--button-color);
   cursor: pointer;
   transition: border-color 0.25s;
 
 }
-button:hover {
-  border-color: #646cff;
+button:hover, select:focus-visible, select:hover, input:focus-visible, input:hover {
+  border-color: var(--highlight-color);
+  outline: none;
 }
 
 button:disabled:hover{
@@ -80,7 +93,7 @@ button:disabled:hover{
   height: 100%;
 }
 button:disabled{
-    color: gray !important;
+    color: gray;
 }
 
 .loading-container{

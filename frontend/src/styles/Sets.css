@@ -10,9 +10,10 @@
     flex-direction: column;
     height: 125px;
     border-radius: 0.5rem;
-    background-color: #101010;
+    background-color: var(--button-color);
     align-items: center;
     justify-content: center;
+    cursor: pointer;
 }
 
 .set-item > img {

@@ -1,4 +1,4 @@
-<style src="../styles/Home.css"></style>
+<style lang="css" scoped src="../styles/Home.css"></style>
 <script setup lang='ts'>
 
 import { onMounted, ref } from 'vue';

@@ -1,7 +1,5 @@
 <script setup lang="ts">
 
-import '../styles/FullscreenImage.css'
-
 import { useFullscreenImage } from '../composables/useFullscreenImage';
 
 const { closeImage, 
@@ -9,6 +7,8 @@ const { closeImage,
     handleMouseMove, resetTransform} = useFullscreenImage()
 
 </script>
+
+<style lang="css" scoped src="../styles/FullscreenImage.css"/>
 
 <template>
     <!-- Fullscreen overlay -->

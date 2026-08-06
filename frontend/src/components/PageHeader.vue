@@ -1,7 +1,5 @@
 <script setup lang="ts">
 
-import "../styles/PageHeader.css"
-
 import { GoogleSignInButton, type CredentialResponse } from 'vue3-google-signin';
 
 import { googleAuthentificationSuccess, handleLogout } from '../utilities/userAuthentification';
@@ -19,6 +17,8 @@ const onLoginError = async (response: CredentialResponse) => {
 const route = useRoute()
 
 </script>
+
+<style lang="css" scoped src="../styles/PageHeader.css"/>
 
 <template>
 

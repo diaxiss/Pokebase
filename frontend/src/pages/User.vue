@@ -9,7 +9,6 @@ import { API_URL, loading } from '../utilities/constants';
 import { fetchAllUsers } from '../utilities/aplFetch';
 import PageHeader from '../components/PageHeader.vue';
 import loading_gif from '../assets/loading.gif'
-import '../styles/User.css'
 
 const users = ref<User[]>([]);
 const router = useRouter()
@@ -21,6 +20,8 @@ onMounted(async() => {
 })
 </script>
 
+<style lang="css" scoped src="../styles/User.css"/>
+
 <template>
 
     <PageHeader/>
@@ -29,6 +30,7 @@ onMounted(async() => {
     <div v-if="!loading"
         style="display: flex; gap: 10px;">
         <div v-for="user in users"
+            class="user-container"
             @click="router.push(`/profile/${user.picture.split('.')[0]}`)">
             <img class="user-image" :src="`${API_URL}/user_images/${user.picture}`"/>
             <p>{{ user.name }}</p>

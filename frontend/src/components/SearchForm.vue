@@ -1,14 +1,12 @@
 <script setup lang='ts'>
 
 import LimitSelect from './LimitSelect.vue';
-import '../styles/SearchForm.css'
 
 import { useCardSearch } from '../composables/useCardSearch.ts';
 import { useCardMeta } from '../composables/useCardMeta.ts';
 import { usePayloadStore } from '../stores/payloadStore.ts';
 import type { Card } from '../utilities/interfaces.ts';
 import { loading } from '../utilities/constants.ts';
-
 
 
 const {fetchQuery} = useCardSearch()
@@ -38,6 +36,7 @@ const handleSubmit = async() => {
 
 </script>
 
+<style lang="css" scoped src="../styles/SearchForm.css"/>
 
 <template>
     <form class="submit-form" @submit.prevent="handleSubmit">
@@ -45,26 +44,31 @@ const handleSubmit = async() => {
         <label for="card_name">Name: </label>
         <input placeholder = "Name..." id="card_name" v-model="store.payload.name">
 
+        <div class="illustrator-rarity-set">
+            <div>
+                <label for="illustrator">Illustrator: </label>
+                <select id="illustrator" v-model="store.payload.illustrator">
+                    <option @select="store.payload.illustrator = ''"> </option>
+                    <option v-for="illustrator in allIllustrators" :value=illustrator>{{illustrator}}</option>
+                </select>
+            </div>
 
-        <label for="illustrator">Illustrator: </label>
-        <select id="set" v-model="store.payload.illustrator">
-            <option @select="store.payload.illustrator = ''"> </option>
-            <option v-for="illustrator in allIllustrators" :value=illustrator>{{illustrator}}</option>
-        </select>
+            <div>
+                <label for="rarity">Rarity: </label>
+                <select id="rarity" v-model="store.payload.rarity">
+                    <option @select="store.payload.rarity = ''"> </option>
+                    <option v-for="rarity in allRarities" :value=rarity>{{rarity}}</option>
+                </select>
+            </div>
 
-
-        <label for="rarity">Rarity: </label>
-        <select id="rarity" v-model="store.payload.rarity">
-            <option @select="store.payload.rarity = ''"> </option>
-            <option v-for="rarity in allRarities" :value=rarity>{{rarity}}</option>
-         </select>
-
-
-        <label for="set">Set: </label>
-        <select id="set" v-model="store.payload.card_set">
-            <option @select="store.payload.card_set = ''"> </option>
-            <option v-for="set in allSets" :value=set>{{set}}</option>
-        </select>
+            <div>
+                <label for="set">Set: </label>
+                <select id="set" v-model="store.payload.card_set">
+                    <option @select="store.payload.card_set = ''"> </option>
+                    <option v-for="set in allSets" :value=set>{{set}}</option>
+                </select>
+            </div>
+        </div>
 
 
         <label for="card_id">Card id: </label>

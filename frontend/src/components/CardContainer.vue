@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import '../styles/CardContainer.css'
 
 import { imageFallback } from '../utilities/misc';
 import type { Card } from '../utilities/interfaces';
@@ -30,6 +29,8 @@ const {add: collectionAdd, remove: collectionRemove} = useCollection(computed(()
 
 </script>
 
+<style lang="css" scoped src="../styles/CardContainer.css"/>
+
 <template>
 
   <FullscreenImage/>
@@ -51,8 +52,9 @@ const {add: collectionAdd, remove: collectionRemove} = useCollection(computed(()
           <p class="image-overlay-text">{{result.name}}</p>
       </div>
 
-      <div v-if="displayInfo">
-        <p @click="$router.push(`/sets/${result.card_set_id}`)">{{ result.card_set }}</p>
+      <div v-if="displayInfo" class="card-info"
+        @click="$router.push(`/sets/${result.card_set_id}`)">
+        <p >{{ result.card_set }}</p>
         <p>{{ result.release_date }}</p>
       </div>
 

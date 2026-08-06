@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import '../styles/PageIndicator.css'
-
 import { usePagination } from '../composables/usePagination';
 import { computed } from 'vue';
 import { usePayloadStore } from '../stores/payloadStore';
@@ -36,6 +34,8 @@ const handlePageJump = () => {
 }
 
 </script>
+
+<style lang="css" scoped src="../styles/PageIndicator.css"/>
 
 <template>
     <div>

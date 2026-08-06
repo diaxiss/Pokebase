@@ -47,8 +47,9 @@ def add_to_collection(request: CollectionRequest, token: str = Depends(oauth2_sc
 
 @router.get('/collection/user/{id}')
 def fetch_user_collection_id(id: str, limit: int = 10, offset: int = 0, token: Optional[str] = Depends(oauth2_scheme)):
-    if token and token != "null":
-        result = get_user_collection(sub=id, self=False, limit=limit, offset=offset, viewer=decode_token(token).get('sub'))
+    jwt_decoded = decode_token(token)
+    if jwt_decoded:
+        result = get_user_collection(sub=id, self=False, limit=limit, offset=offset, viewer=jwt_decoded.get('sub'))
     else:
         result = get_user_collection(sub=id, self=False, limit=limit, offset=offset, viewer=None)
     cards = result['cards']
