@@ -1,6 +1,6 @@
 <script setup lang="ts">
-
 import { onMounted, ref } from 'vue';
+import { useRoute } from 'vue-router';
 
 import CardContainer from '../components/CardContainer.vue';
 import PageHeader from '../components/PageHeader.vue';
@@ -9,26 +9,25 @@ import LimitSelect from '../components/LimitSelect.vue';
 
 import { useCollection } from '../composables/useCollection';
 import { loading } from '../utilities/constants';
-import { useRoute } from 'vue-router';
 import type { Card } from '../utilities/interfaces';
 import { usePayloadStore } from '../stores/payloadStore';
+
+const route = useRoute()
+const user_id: string = route.params.id as string
 
 const collection = ref<Card[]>([])
 const collectionLength = ref<number>(0)
 
-const { fetch: fetchCollection } = useCollection(collection)
+const { fetch: fetchCollection } = useCollection()
 
 const store = usePayloadStore()
-
-const route = useRoute()
-const user_id: string = route.params.id as string
 
 const handleChangeLimit = async() => {
     [collection.value, collectionLength.value] = 
         await fetchCollection(store.payload.limit, store.payload.offset, user_id)
 }
 
-const handlePageChange = async(page: number) => {
+const handleLoadMore = async(page: number) => {
     [collection.value, collectionLength.value] = 
         await fetchCollection(store.payload.limit, store.payload.limit * (page-1), user_id)
 }
@@ -46,12 +45,10 @@ onMounted(async() => {
 
     <PageHeader/>
 
-
     <div>
         <h1>Collection</h1>
         <LimitSelect
-            @change="handleChangeLimit"
-        />
+            @change="handleChangeLimit"/>
 
         <CardContainer
             :cards="collection"
@@ -62,10 +59,11 @@ onMounted(async() => {
             {{ user_id ? 'This' : 'Your'}} collection is empty</p>
         
         <PageIndicator
-            @load-more="handlePageChange"
+            @load-more="handleLoadMore"
             :data="collection"
             :total_data_size="collectionLength"
             :limit="store.payload.limit"
             :offset="store.payload.offset"/>
     </div>
+
 </template>

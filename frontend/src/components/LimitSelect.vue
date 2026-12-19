@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import { usePayloadStore } from '../stores/payloadStore';
 
-
 const emits = defineEmits(['change'])
-
 const store = usePayloadStore()
 
 </script>

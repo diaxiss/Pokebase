@@ -1,19 +1,16 @@
 <script setup lang="ts">
 
 import { onMounted, ref, type Ref } from 'vue';
+import { useRouter } from 'vue-router';
 
 import PageHeader from '../components/PageHeader.vue';
-
 import type { SetCard } from '../utilities/interfaces';
-
 import { fetchAllSets } from '../utilities/aplFetch';
-
-import { router } from '../main';
 import { API_URL } from '../utilities/constants';
 
 
 const sets: Ref<SetCard[]> = ref<SetCard[]>([])
-
+const router = useRouter()
 
 onMounted(async() => {
     sets.value = await fetchAllSets()

@@ -9,20 +9,14 @@ let animationFrame: number | null = null;
 
 export function useFullscreenImage(){
 
-
-    //----------------------
-    // Fullscreen card
-    //----------------------
     async function openImage(image: string){
 
         document.body.style.overflow = "hidden";
 
         const url = `${API_URL}/images/${image}.png`
-        // Try to load the image
         const img = new Image()
         img.src = url
 
-        // Wait for success or error
         img.onload = () => {
             fullscreenImage.value = url
         }
@@ -52,13 +46,13 @@ export function useFullscreenImage(){
             const rotateX = y * -10
             const rotateY = x * 10
 
-        imageWrapper.value!.style.transition = `transform 0.3s ease-out`
-        imageWrapper.value!.style.transform = `
-            perspective(800px)
-            rotateX(${rotateX}deg)
-            rotateY(${rotateY}deg)
-            scale(1.05)
-        `
+            imageWrapper.value!.style.transition = `transform 0.3s ease-out`
+            imageWrapper.value!.style.transform = `
+                perspective(800px)
+                rotateX(${rotateX}deg)
+                rotateY(${rotateY}deg)
+                scale(1.05)
+            `
         })
     }
 
@@ -74,7 +68,6 @@ export function useFullscreenImage(){
         `
     }
 
-    // Close on Esc key
     onMounted(() => {
         window.addEventListener('keydown', e => {
             if (e.key === 'Escape') closeImage()

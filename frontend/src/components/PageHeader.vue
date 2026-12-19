@@ -1,14 +1,11 @@
 <script setup lang="ts">
-
+import { useRoute } from "vue-router";
 import { GoogleSignInButton, type CredentialResponse } from 'vue3-google-signin';
 
 import { googleAuthentificationSuccess, handleLogout } from '../utilities/userAuthentification';
 import { imageFallback } from '../utilities/misc';
-
-
 import { userName, userPicture } from '../utilities/constants';
 import { accessToken } from '../utilities/constants';
-import { useRoute } from "vue-router";
 
 
 const onLoginError = async (response: CredentialResponse) => {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { usePagination } from '../composables/usePagination';
 import { computed } from 'vue';
+import { usePagination } from '../composables/usePagination';
 import { usePayloadStore } from '../stores/payloadStore';
 
 const store = usePayloadStore()

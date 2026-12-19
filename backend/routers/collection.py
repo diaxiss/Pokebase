@@ -17,7 +17,7 @@ class CollectionRequest(BaseModel):
     card_id: str
 
 #--------------------------
-# Routes
+# Auth routes
 #--------------------------
 @router.get('/collection')
 def fetch_user_collection(limit: int = 10, offset: int = 0, token: str = Depends(oauth2_scheme)):
@@ -39,23 +39,6 @@ def add_to_collection(request: CollectionRequest, token: str = Depends(oauth2_sc
         return
     return HTTPException
 
-
-
-#-------------------------------
-# User queries
-#------------------------------- 
-
-@router.get('/collection/user/{id}')
-def fetch_user_collection_id(id: str, limit: int = 10, offset: int = 0, token: Optional[str] = Depends(oauth2_scheme)):
-    jwt_decoded = decode_token(token)
-    if jwt_decoded:
-        result = get_user_collection(sub=id, self=False, limit=limit, offset=offset, viewer=jwt_decoded.get('sub'))
-    else:
-        result = get_user_collection(sub=id, self=False, limit=limit, offset=offset, viewer=None)
-    cards = result['cards']
-    return {'cards': cards}
-
-
 @router.delete('/collection/{card_id}')
 def remove_from_collection(card_id: str, token: str = Depends(oauth2_scheme)):
     jwt_decoded = decode_token(token)
@@ -64,3 +47,18 @@ def remove_from_collection(card_id: str, token: str = Depends(oauth2_scheme)):
         remove_card_from_collection(card_id, sub)
         return
     return HTTPException
+
+#-------------------------------
+# Optional auth routes
+#------------------------------- 
+
+@router.get('/collection/user/{user_id}')
+def fetch_user_collection_id(user_id: str, limit: int = 10, offset: int = 0, token: Optional[str] = Depends(oauth2_scheme)):
+    jwt_decoded = decode_token(token)
+    if jwt_decoded:
+        viewer = jwt_decoded.get('sub')
+        result = get_user_collection(sub=user_id, self=False, limit=limit, offset=offset, viewer=viewer)
+    else:
+        result = get_user_collection(sub=user_id, self=False, limit=limit, offset=offset, viewer=None)
+    cards = result['cards']
+    return {'cards': cards}

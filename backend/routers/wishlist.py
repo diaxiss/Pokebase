@@ -18,7 +18,7 @@ class WishlistRequest(BaseModel):
     card_id: str
 
 #--------------------------
-# Self queries
+# Auth routes
 #--------------------------
 @router.get('/wishlist')
 def fetch_user_wishlist(limit: int = 10, offset: int = 0, token: str = Depends(oauth2_scheme)):
@@ -59,7 +59,7 @@ def wishlist_percentage(token: str = Depends(oauth2_scheme)):
     return {'response': 'Error'}
 
 #-------------------------------
-# Other user's wishlist
+# Optional auth
 #-------------------------------
 
 @router.get('/wishlist/user/{id}')

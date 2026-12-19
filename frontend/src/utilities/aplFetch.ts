@@ -1,5 +1,5 @@
 import api from "../api"
-import { router } from "../main"
+import { router } from "../router"
 import { accessToken, API_URL } from "./constants"
 import type { SearchPayload, User } from "./interfaces"
 

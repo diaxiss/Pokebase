@@ -116,8 +116,6 @@ def get_set(set_id: str, token: Optional[str] = Depends(oauth2_scheme)):
 @router.post('/search')
 def search(request: SearchRequest, token: Optional[str] = Depends(oauth2_scheme)):
 
-    print(request)
-
     viewer = None
 
     if token and token != "null":

@@ -1,9 +1,25 @@
 import sqlite3
 
-def get_all_sets_info() -> list:
-
+def connect_to_db():
     con = sqlite3.connect('./data/cards.db')
     cur = con.cursor()
+    return con, cur
+
+
+def formatQueryResult(queryResult: list, keys: list) -> list:
+
+    result = []
+
+    for item in queryResult:
+        mapped = dict(zip(keys, item))
+        result.append(mapped)
+
+    return result
+
+
+def get_all_sets_info() -> list:
+
+    con, cur = connect_to_db()
 
     query = '''
     SELECT DISTINCT card_sets.name
@@ -20,8 +36,7 @@ def get_all_sets_info() -> list:
 
 def get_all_sets() -> list:
 
-    con = sqlite3.connect('./data/cards.db')
-    cur = con.cursor()
+    con, cur = connect_to_db()
 
     query = '''
     SELECT DISTINCT id, name, release_date, card_count_official, card_count_total
@@ -38,8 +53,7 @@ def get_all_sets() -> list:
 
 def get_all_rarities() -> list:
 
-    con = sqlite3.connect('./data/cards.db')
-    cur = con.cursor()
+    con, cur = connect_to_db()
 
     query = '''
     SELECT DISTINCT card.rarity
@@ -58,8 +72,7 @@ def get_all_rarities() -> list:
 
 def get_all_illustrators() -> list:
 
-    con = sqlite3.connect('./data/cards.db')
-    cur = con.cursor()
+    con, cur = connect_to_db()
 
     query = '''
     SELECT DISTINCT card.illustrator
@@ -76,27 +89,11 @@ def get_all_illustrators() -> list:
     return result
 
 
-def formatQueryResult(queryResult: list, keys: list) -> list:
-
-    result = []
-
-    for item in queryResult:
-        mapped = dict(zip(keys, item))
-        result.append(mapped)
-
-    return result
-
-
 def parseConditions(request) -> tuple[list, list]:
-
     conditions = []
     values = []
 
-    request = dict(request)
-
-    for param in request.keys():
-
-        value = request[param]
+    for param, value in request.model_dump().items():
 
         if value == None:
             continue
@@ -105,16 +102,16 @@ def parseConditions(request) -> tuple[list, list]:
             param = 'id'
 
         match param:
-
             case 'name':
                 conditions.append(f"LOWER(card.name) LIKE LOWER(?)")
                 values.append(f'%{value}%')
+
             case 'illustrator' | 'rarity' | 'id':
                 conditions.append(f"LOWER(card.{param}) LIKE LOWER(?)")
                 values.append(f'{value}%')
 
             case 'card_set':
-                conditions.append(f"LOWER(card_sets.name) LOWER(?)")
+                conditions.append(f"LOWER(card_sets.name) LIKE LOWER(?)")
                 values.append(f'{value}%')
             
             case 'card_set_id':
@@ -126,21 +123,15 @@ def parseConditions(request) -> tuple[list, list]:
                 values.append(f'{value}')
 
             case 'release_date_to':
-                
                 conditions.append(f"card_sets.release_date <= ?")
                 values.append(f'{value}')
 
     return conditions, values
 
 
-def query_card(
-    request: dict,
-    viewer: str | None = None
-    ) -> tuple[list, int]:
+def query_card(request: SearchRequest, viewer: str | None = None) -> tuple[list, int]:
 
-    con = sqlite3.connect('./data/cards.db')
-    cur = con.cursor()
-
+    con, cur = connect_to_db()
 
     query = '''
     SELECT card.id,

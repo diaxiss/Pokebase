@@ -1,9 +1,9 @@
 from google.oauth2 import id_token
 from google.auth.transport import requests
+from fastapi import HTTPException, status
 import jwt
 import datetime
 from scripts.userDbQueries import check_and_add_user_in_db
-from fastapi import HTTPException, status
 from env import GOOGLE_CLIENT_ID, SECRET_KEY, ALGORITHM
 
 def decode_token(token: str):

@@ -1,10 +1,9 @@
 import { addToWishlist, fetchWishlist, removeFromWishlist } from "../utilities/wishlist";
 
 import type { Card } from "../utilities/interfaces";
-import type { Ref } from "vue";
 
 
-export function useWishlist(cards: Ref<Card[]>){
+export function useWishlist(){
 
     const add = async (card: Card) => {
         
@@ -22,13 +21,9 @@ export function useWishlist(cards: Ref<Card[]>){
             card.in_wishlist = true
     };
 
-    const exists = (card: Card) => {
-        return cards.value.some(c => c.card_id === card.card_id)
-    }
-
     const fetch = async(limit: number = 10, offset: number = 0, user_id?: string) => {
         return await fetchWishlist(limit, offset, user_id)
     }
 
-    return {add, remove, exists, fetch}
+    return {add, remove, fetch}
 }

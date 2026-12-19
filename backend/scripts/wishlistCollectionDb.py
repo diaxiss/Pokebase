@@ -67,8 +67,8 @@ def add_card_to_wishlist(card_id: str, sub: str) -> list:
     '''
     
     cur.execute(query, [sub, card_id])
-
     con.commit()
+    con.close()
 
 
 def remove_card_from_wishlist(card_id: str, sub: str) -> None:
@@ -83,6 +83,7 @@ def remove_card_from_wishlist(card_id: str, sub: str) -> None:
 
     cur.execute(query, [sub, card_id])
     con.commit()
+    con.close()
 
 
 
@@ -132,7 +133,7 @@ def get_user_collection(sub: str, viewer: str, self:bool = True, limit: int = -1
 
     for i, item in enumerate(cards):
         cards[i] = {'card_id': item[0], 'name': item[1], 'count': item[2], 'in_wishlist': 0 if viewer == None else item[3]}
-
+    con.close()
     return {'cards': cards}
 
 def add_card_to_collection(card_id: str, sub: str) -> list:
@@ -149,8 +150,8 @@ def add_card_to_collection(card_id: str, sub: str) -> list:
     '''
     
     cur.execute(query, [sub, card_id])
-
     con.commit()
+    con.close()
 
 def remove_card_from_collection(card_id: str, sub: str) -> None:
 
@@ -170,6 +171,7 @@ def remove_card_from_collection(card_id: str, sub: str) -> None:
 
     cur.execute(query, [sub, card_id])
     con.commit()
+    con.close()
 
 
 def wishlist_stats(sub: str):
@@ -193,5 +195,6 @@ def wishlist_stats(sub: str):
     for i, item in enumerate(result):
         result[i] = {'set': item[0], 'percentage_wishlisted': item[1]}
 
+    con.close()
     return result
 

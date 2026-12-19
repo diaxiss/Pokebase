@@ -1,7 +1,7 @@
 import type { CredentialResponse } from "vue3-google-signin"
 import api from "../api"
 import { userPicture, userName, accessToken, userId, API_URL } from "./constants"
-import { router } from "../main"
+import { router } from "../router"
 
 function setToken(token: string){
     accessToken.value = token
@@ -32,9 +32,11 @@ export const googleAuthentificationSuccess = async(response: CredentialResponse)
         const res = await api.post('/auth-google',
                                     {credential: response.credential},
                                     {withCredentials: true})
+
         userName.value = res.data.user.name
         userId.value = res.data.user.id
         userPicture.value = `${API_URL}/user_images/${res.data.user.picture}.png`
+        
         localStorage.setItem('user', userName.value || '')
         localStorage.setItem('id', userId.value || '')
         localStorage.setItem('image', userPicture.value || '')

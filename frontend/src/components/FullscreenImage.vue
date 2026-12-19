@@ -1,5 +1,4 @@
 <script setup lang="ts">
-
 import { useFullscreenImage } from '../composables/useFullscreenImage';
 
 const { closeImage, 

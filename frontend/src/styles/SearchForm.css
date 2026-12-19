@@ -10,7 +10,6 @@
 }
 
 input{
-    color: var(--text-color);
     font-weight: bold;
     font-size: 1 rem;
     border-radius: 0.5rem;

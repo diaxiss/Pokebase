@@ -30,8 +30,8 @@ onMounted(async() => {
     loading.value = true
 
     fetchUser(user_id).then((res) => {
-        picture.value = res?.picture
-        profile_user_name.value = res?.profile_user_name
+        picture.value = res!.picture
+        profile_user_name.value = res!.profile_user_name
     })
 
     collection.value = (await fetchCollection(10, 0, user_id))[0]
@@ -75,8 +75,8 @@ onMounted(async() => {
             v-if="loading===false && wishlist.length!==0">
             <button>View whole wishlist</button>
         </router-link>
-        <p 
-        v-if="wishlist.length===0 && loading===false">
-            {{ user_id ? 'There are' : 'You have'}} no items on {{ user_id ? 'this': 'your'}} wishlist</p>
+        <p v-if="wishlist.length===0 && loading===false">
+            {{ user_id ? 'There are' : 'You have'}} no items on {{ user_id ? 'this': 'your'}} wishlist
+        </p>
     </div>
 </template>

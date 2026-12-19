@@ -16,10 +16,6 @@ const emits = defineEmits(['submit'])
 
 const store = usePayloadStore()
 
-//------------------------------
-// Functions to handle submits
-//------------------------------
-
 const changeLimit = async(limit: number) => {
     store.payload.limit = limit
     loading.value = true
@@ -48,7 +44,7 @@ const handleSubmit = async() => {
             <div class="labeled-input">
                 <label for="illustrator">Illustrator: </label>
                 <select id="illustrator" v-model="store.payload.illustrator">
-                    <option @select="store.payload.illustrator = ''"> </option>
+                    <option :value="null"> </option>
                     <option v-for="illustrator in allIllustrators" :value=illustrator>{{illustrator}}</option>
                 </select>
             </div>

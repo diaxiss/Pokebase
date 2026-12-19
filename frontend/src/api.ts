@@ -3,7 +3,6 @@ import { handleLogout, refreshToken } from "./utilities/userAuthentification";
 import { accessToken, isLoggedOut } from "./utilities/constants";
 
 const api: Axios = axios.create({
-    // baseURL: import.meta.env.BASE_URL
     baseURL: import.meta.env.VITE_API_URL
 })
 

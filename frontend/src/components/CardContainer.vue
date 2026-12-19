@@ -10,9 +10,7 @@ import { useCollection } from '../composables/useCollection';
 import { useFullscreenImage } from '../composables/useFullscreenImage';
 
 import FullscreenImage from './FullscreenImage.vue';
-
 import Loading from './Loading.vue';
-
 
 const { openImage } = useFullscreenImage()
 
@@ -23,8 +21,8 @@ const props = defineProps<{
 }>()
 
 
-const {add: wishlistAdd, remove: wishlistRemove} = useWishlist(computed(() => props.cards))
-const {add: collectionAdd, remove: collectionRemove} = useCollection(computed(() => props.cards))
+const {add: wishlistAdd, remove: wishlistRemove} = useWishlist()
+const {add: collectionAdd, remove: collectionRemove} = useCollection()
 
 
 </script>
@@ -94,7 +92,6 @@ const {add: collectionAdd, remove: collectionRemove} = useCollection(computed(()
           </button>
           
         </div>
-
       </div>
     </div>
   </div>
