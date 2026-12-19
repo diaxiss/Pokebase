@@ -129,7 +129,7 @@ def parseConditions(request) -> tuple[list, list]:
     return conditions, values
 
 
-def query_card(request: SearchRequest, viewer: str | None = None) -> tuple[list, int]:
+def query_card(request, viewer: str | None = None) -> tuple[list, int]:
 
     con, cur = connect_to_db()
 

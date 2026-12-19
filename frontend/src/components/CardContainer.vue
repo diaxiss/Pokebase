@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { computed } from 'vue';
 
 import { imageFallback } from '../utilities/misc';
 import type { Card } from '../utilities/interfaces';
